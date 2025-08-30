@@ -1,8 +1,7 @@
 #include "GameEngine.h"
 #include <SFML/Graphics.hpp>
 #include <iostream>
-#include <string>
-#include <memory>
+
 #include <ctime>
 #include <cstdlib>
 
@@ -63,7 +62,7 @@ int main(int argc, char* argv[]) {
     sf::Texture spaceshipTexture;
     if (!spaceshipTexture.loadFromFile("assets/spaceship.png")) {
         // Create a simple triangle shape as fallback
-        std::cout << "Failed to load spaceship texture, using fallback shape" << std::endl;
+        std::cerr << "Failed to load spaceship texture, using fallback shape" << std::endl;
     }
     
     // Load projectile texture
@@ -206,13 +205,13 @@ int main(int argc, char* argv[]) {
         gameEngine.Update(deltaTime);
         
         // Clear window
-        window.clear(sf::Color(0, 0, 20)); // Dark blue background
+        window.clear(sf::Color(0, 0, 255)); // Dark blue background
         
         // Draw stars (simple background)
         for (int i = 0; i < 100; ++i) {
             sf::CircleShape star(1.0f);
             star.setPosition({static_cast<float>(rand() % WINDOW_WIDTH), static_cast<float>(rand() % WINDOW_HEIGHT)});
-            star.setFillColor(sf::Color(200, 200, 200, 100));
+            star.setFillColor(sf::Color(255, 255, 255, 200));
             window.draw(star);
         }
         
